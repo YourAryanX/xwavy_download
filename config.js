@@ -3,7 +3,7 @@ export const CONFIG = {
   appVersion: "1.0.0", // Update this when releasing a new APK
   // DO NOT host the 111MB APK inside Vercel. Host it on GitHub Releases and paste the link here:
   apkPath: "https://github.com/YourAryanX/xwavy_download/releases/latest/download/app-release.apk",
-  apkSize: "111 MB", // Can be updated manually or by a script
+  apkSize: "50 MB", // Can be updated manually or by a script
   minAndroidVersion: "Android 8.0+", // Based on standard Android targets
   features: [
     {
