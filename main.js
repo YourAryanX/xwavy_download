@@ -1,17 +1,51 @@
 import { CONFIG } from './config.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Inject Config values
-    document.getElementById('apk-version').textContent = `Version: ${CONFIG.appVersion}`;
-    document.getElementById('apk-size').textContent = `Size: ${CONFIG.apkSize}`;
-    document.getElementById('apk-min-os').textContent = `Requires: ${CONFIG.minAndroidVersion}`;
-    
+    // 1. Inject Config values (Fallbacks initially)
+    const versionEl = document.getElementById('apk-version');
+    const sizeEl = document.getElementById('apk-size');
+    const minOsEl = document.getElementById('apk-min-os');
     const downloadBtn = document.getElementById('download-btn');
+
+    if (versionEl) versionEl.textContent = `Version: ${CONFIG.appVersion}`;
+    if (sizeEl) sizeEl.textContent = `Size: ${CONFIG.apkSize}`;
+    if (minOsEl) minOsEl.textContent = `Requires: ${CONFIG.minAndroidVersion}`;
+    
     if (downloadBtn) {
         downloadBtn.href = CONFIG.apkPath;
-        // set download attribute to prompt file download instead of navigation
-        downloadBtn.setAttribute('download', 'xwavy-app-release.apk');
+        // The fallback is a webpage, so we shouldn't force download attribute yet
+        downloadBtn.removeAttribute('download'); 
     }
+
+    // Fetch latest release from GitHub API
+    async function fetchLatestRelease() {
+        try {
+            const response = await fetch('https://api.github.com/repos/YourAryanX/xwavy_download/releases/latest');
+            if (!response.ok) throw new Error('Network response was not ok');
+            const data = await response.json();
+            
+            // Find the first .apk asset
+            const apkAsset = data.assets.find(asset => asset.name.endsWith('.apk'));
+            
+            if (apkAsset) {
+                if (versionEl) versionEl.textContent = `Version: ${data.tag_name}`;
+                
+                // Convert bytes to MB
+                const sizeMB = (apkAsset.size / (1024 * 1024)).toFixed(1);
+                if (sizeEl) sizeEl.textContent = `Size: ${sizeMB} MB`;
+                
+                if (downloadBtn) {
+                    downloadBtn.href = apkAsset.browser_download_url;
+                    downloadBtn.setAttribute('download', apkAsset.name);
+                }
+            }
+        } catch (error) {
+            console.error('Error fetching latest GitHub release:', error);
+            // On error, it will just keep the fallback values from config.js
+        }
+    }
+    
+    fetchLatestRelease();
 
     // Set dynamic current year in footer
     document.getElementById('current-year').textContent = new Date().getFullYear();
