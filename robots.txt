@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Sitemap: https://xwavy.vercel.app/sitemap.xml
+
+# Allow AI bots to crawl and understand the site context
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Anthropic-ai
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: PerplexityBot
+Allow: /

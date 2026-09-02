@@ -1,0 +1,18 @@
+# xWavy AI Audio Enhancement
+
+xWavy is an AI-powered audio enhancement application for Android devices. It helps users record, enhance, compare, and export cleaner, clearer audio using advanced AI noise reduction and vocal isolation techniques.
+
+## Features
+- AI-driven vocal isolation
+- Background noise removal
+- Before & After audio comparison
+- Direct audio export
+- Support for WAV, MP3, and M4A formats
+- Cloud-based AI processing
+
+## Purpose
+The purpose of this application is to turn ordinary mobile recordings into studio-quality audio instantly. It is ideal for podcasters, students recording lectures, musicians, and anyone who needs clean voice recordings from their Android device.
+
+## Links
+- Website: https://xwavy.vercel.app/
+- Download: Direct APK download available on the website.
