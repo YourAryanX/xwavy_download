@@ -2,6 +2,12 @@ User-agent: *
 Allow: /
 Sitemap: https://xwavy.vercel.app/sitemap.xml
 
+# Explicitly allow standard search engines
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+
 # Allow AI bots to crawl and understand the site context
 User-agent: GPTBot
 Allow: /
